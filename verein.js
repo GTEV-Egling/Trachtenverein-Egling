@@ -23,7 +23,7 @@ const heute = new Intl.DateTimeFormat("sv-SE", {
 }).format(new Date());
 const datum = eintrag => eintrag.querySelector("time").dateTime;
 const kommendeTermine = [...vorschau.children]
-  .filter(eintrag => datum(eintrag) >= heute)
+  .filter(eintrag => (eintrag.dataset.bis || datum(eintrag)) >= heute)
   .sort((a, b) => datum(a).localeCompare(datum(b)));
 vorschau.replaceChildren(...kommendeTermine);
 vorschau.hidden = kommendeTermine.length === 0;
