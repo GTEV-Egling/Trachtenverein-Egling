@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="bar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Wos bei uns in Egling osteht, wia d’Kinder zum Plattln kemman und wos beim Theater los war.">
+  <title>St. Sebald Egling · Unser Vereinskalender</title>
+  <link rel="stylesheet" href="stil.css">
+  <script defer src="verein.js"></script>
+<script defer src="navigation.js"></script></head>
+<body id="anfang">
+<a class="skip" href="#termine">Glei zum Kalender</a>
+<header class="wrap">
+  <a class="brand" href="#anfang"><img class="vereinslogo" width="50" height="50" src="bilder/vereinslogo.png" alt=""><span>St. Sebald Egling<small>Trachtenverein e. V.</small></span></a>
+  <nav class="hauptnav" aria-label="Hauptmenü"><a href="index.html#termine">Termine</a><a href="proben.html">Proben</a><a href="kontakt.html">Kontakt</a><a href="#seitenende">Mehr im Verein</a></nav>
+</header>
+<main>
+  <section class="hero" aria-labelledby="willkommen">
+    <div class="hero-copy"><div class="eyebrow gold">Egling im Oberland</div>
+      <h1 id="willkommen">Griaß euch<br>in <em>Egling.</em></h1>
+      <p>Vom ersten Plattler bis zum Pfingstritt – bei uns im Trachtenverein St. Sebald kemman Jung und Oid zam.</p>
+      <a class="button" href="vorstandschaft.html">Unsern Verein kenna lerna</a>
+    </div>
+    <figure><img id="albumfoto" src="bilder/festzug.jpg" alt="Unsere Trachtler beim Trachten- und Schützenzug 2018" width="1600" height="1200">
+      <figcaption><span id="bildtitel" aria-live="polite">Beim Trachten- und Schützenzug · 2018</span><span class="controls" hidden><button id="zurueck" aria-label="Oans zruck">‹</button><button id="weiter" aria-label="S’nächste Buidl">›</button></span></figcaption>
+    </figure>
+  </section>
+  <section class="calendar" id="termine" aria-labelledby="kalender">
+    <div class="wrap calendar-in">
+      <div><div class="eyebrow">Unser Vereinskalender</div><h2 id="kalender">Wos steht o bei uns?</h2></div>
+      <div>
+      <p id="leer">Im Kalender steht grad koa neuer Termin drin.</p>
+      <ul id="vorschau" class="dates" hidden></ul>
+      <details id="rueckblick"><summary>Des war z’letzt</summary><ul class="dates" id="archiv">
+        <!-- Neue Termine oben als li mit time datetime="JJJJ-MM-TT" eintragen. -->
+        <li><time datetime="2026-03-21">21. März 2026</time><span>Letzter Theaterabend beim Postwirt · „Der bayerische Ölscheich“</span></li>
+        <li><time datetime="2025-12-21">21. Dezember 2025</time><span>Eglinger Dorfweihnacht</span></li>
+        <li><time datetime="2025-11-08">8. November 2025</time><span>Jahreshauptversammlung mit Tanz</span></li>
+      </ul><a href="rueckblicke.html#jahr2025">Da ganze Kalender von 2025</a></details>
+      </div>
+    </div>
+  </section>
+  <section id="jugend" class="wrap section family">
+    <img loading="lazy" src="bilder/jugend.jpg" alt="Beim Gaujugendtag 2018">
+    <div><div class="eyebrow">Für Madln und Buam</div><h2>Auf zur<br>ersten Prob!</h2>
+    <p>Euer Kind mag plattln oder tanzen lernen? Ab da ersten Klass kann’s bei uns mitmacha. Ruafst einfach bei da Regina o, dann erfahrst, wann und wo ma uns zur nächsten Prob treffn.</p>
+    <a class="contact" href="tel:+4917684141239">Regina Maier anruafa</a><span class="phone">Jugendleitung · 0176 84141239</span><a class="plan-link" href="proben.html">Zum Probenplan für Kinder, Jugend und Aktive</a></div>
+  </section>
+  <section id="theater" class="fest"><div class="wrap section"><div class="eyebrow">Bei uns in Egling</div><h2>Theater &amp; Fest</h2>
+    <div class="features pair">
+      <article><div class="playbill" aria-hidden="true"><small>Beim Postwirt z’Egling</small><i>Der bayerische<br>Ölscheich</i><small>März 2026</small></div><div class="card-copy"><h3>Bei uns auf da Bühn</h3><p>Im März hamma beim Postwirt an „Bayerischen Ölscheich“ gspuit. Fünfmal war da Saal ausverkauft.</p><a href="theater.html">Wer ois mitgspuit hat</a></div></article>
+      <article><img loading="lazy" src="bilder/pfingstritt.jpg" alt="Beim Pfingstritt in Dettenhausen 2017"><div class="card-copy"><h3>Da Dettenhausener Pfingstritt</h3><p>1992 hamma in Dettenhausen unsern ersten Pfingstritt ausgricht. Seitdem ghörn d’Reiter und ihre gschmückten Ross zu unserm Vereinsjahr.</p><a href="buidl.html">Buidl ausm Vereinsleben</a></div></article>
+    </div>
+  </div></section>
+</main>
+<footer id="seitenende" class="wrap"><div><strong>Trachtenverein St. Sebald Egling e. V.</strong><div class="footlinks"><a href="chronik.html">Unser Gschicht</a><a href="tracht.html">Unser Tracht</a><a href="rueckblicke.html">Rückblicke</a><a href="buidl.html">Buidl</a><a href="satzung.html">Satzung</a></div></div><div class="footlinks"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div></footer>
+</body></html>
