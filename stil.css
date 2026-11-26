@@ -68,7 +68,6 @@ footer strong {font:600 1.3rem var(--serif)}
 }
 .hero-copy {padding-right:9%}
 .hero h1 {margin-bottom:.35em}
-#rueckblick {border-block:1px solid #ffffff48;max-width:28rem}
 summary {padding:.8rem 0;cursor:pointer;color:var(--gold);font-weight:600}
 .dates {list-style:none;margin:0;padding:0}
 .dates li {display:grid;gap:.2rem;padding:.7rem 0;border-top:1px solid #ffffff36}
@@ -84,8 +83,7 @@ summary {padding:.8rem 0;cursor:pointer;color:var(--gold);font-weight:600}
 .fest {background:#eef0e6}
 .pair {grid-template-columns:1fr 1fr;margin-top:2rem}
 @media(max-width:760px){.family,.pair {grid-template-columns:1fr}.family {gap:1.5rem}.family img {order:2}.hero-copy {padding-right:6%}}
-.calendar #rueckblick {border-color:var(--line);margin-top:1rem}
-.calendar summary,.calendar .dates time {color:var(--pine)}
+.calendar .dates time {color:var(--pine)}
 .calendar .dates li {border-color:var(--line)}
 nav {flex-wrap:wrap;row-gap:.65rem}
 nav [aria-current="page"] {text-decoration:underline;text-underline-offset:.35em}

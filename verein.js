@@ -17,20 +17,14 @@ document.querySelector("#zurueck").addEventListener("click", () => wechsleFoto(-
 document.querySelector("#weiter").addEventListener("click", () => wechsleFoto(1));
 document.querySelector(".controls").hidden = false;
 
-const archiv = document.querySelector("#archiv");
 const vorschau = document.querySelector("#vorschau");
 const heute = new Intl.DateTimeFormat("sv-SE", {
   timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit"
 }).format(new Date());
 const datum = eintrag => eintrag.querySelector("time").dateTime;
-const eintraege = [...archiv.children].sort((a, b) => datum(a).localeCompare(datum(b)));
-for (const eintrag of eintraege) {
-  if (datum(eintrag) >= heute) {
-    vorschau.append(eintrag);
-  } else {
-    archiv.prepend(eintrag);
-  }
-}
-vorschau.hidden = !vorschau.childElementCount;
+const kommendeTermine = [...vorschau.children]
+  .filter(eintrag => datum(eintrag) >= heute)
+  .sort((a, b) => datum(a).localeCompare(datum(b)));
+vorschau.replaceChildren(...kommendeTermine);
+vorschau.hidden = kommendeTermine.length === 0;
 document.querySelector("#leer").hidden = !vorschau.hidden;
-document.querySelector("#rueckblick").hidden = !archiv.childElementCount;
