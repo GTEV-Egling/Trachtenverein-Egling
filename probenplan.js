@@ -1,6 +1,6 @@
 // Beim ersten Plan den Dateipfad eintragen, z. B. "probenplaene/probenplan.pdf".
 // Danach reicht es, die PDF unter demselben Namen auszutauschen.
-const aktuellePlanDatei = "";
+const aktuellePlanDatei = "probenplaene/probenplan.pdf";
 
 if (aktuellePlanDatei) {
   const link = document.querySelector("#plan-pdf");
