@@ -227,3 +227,18 @@ header .brand {flex-shrink:0}
   .hauptnav {margin:0;width:100%;justify-content:flex-start}
   .hauptnav .kalenderlink,.hauptnav .menuschalter {flex:1;justify-content:center}
 }
+
+/* Veranstaltungsalben: ganze Motive zeigen, auch bei Hochformaten. */
+.fotoalbum {padding-top:1.75rem;border-top:1px solid var(--line);scroll-margin-top:1rem}
+.slide-nav + .fotoalbum {margin-top:2.5rem}
+.fotoalbum h2 {margin-bottom:.3rem}
+.fotoalbum>p {margin:0 0 1.2rem}
+.albumraster {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.5rem}
+.albumraster figure {position:static;min-height:0;aspect-ratio:auto}
+.albumraster a {display:block;background:#e9ecdf;cursor:zoom-in}
+.albumraster img {position:static;display:block;width:100%;height:clamp(14rem,27vw,23rem);object-fit:contain}
+.albumraster figcaption {position:static;display:block;background:none;padding:.65rem 0 0;font-size:1rem;line-height:1.5}
+@media(max-width:600px) {
+  .albumraster {grid-template-columns:minmax(0,1fr)}
+  .albumraster img {height:auto}
+}
