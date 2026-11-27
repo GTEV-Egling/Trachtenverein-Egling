@@ -149,26 +149,6 @@ header .brand {flex-shrink:0}
   .hauptnav .direktlink {display:none}
   #vereinsmenue {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:600px) {
-  header.wrap {width:92%}
-  header .brand {font-size:1.1rem;gap:.4rem}
-  header .brand small {font-size:.62rem}
-  header .vereinslogo {width:2.2rem;height:2.2rem}
-  .hauptnav {gap:.4rem}
-  .hauptnav .kalenderlink,.menuschalter {font-size:.94rem;padding-inline:.6rem}
-  header.wrap:has(.menuschalter[aria-expanded="true"]) {display:grid;grid-template-columns:auto 1fr}
-  header.wrap:has(.menuschalter[aria-expanded="true"]) .hauptnav {display:contents}
-  header.wrap:has(.menuschalter[aria-expanded="true"]) .kalenderlink {grid-column:2;grid-row:1;justify-self:end;margin-inline-end:5rem}
-  header.wrap:has(.menuschalter[aria-expanded="true"]) .menuschalter {grid-column:2;grid-row:1;justify-self:end}
-  #vereinsmenue {position:static;grid-column:1/-1;gap:1rem;padding:1rem 0;border:0;box-shadow:none}
-}
-@media(max-width:390px) {
-  header.wrap,header.wrap:has(.menuschalter[aria-expanded="true"]) {display:flex;flex-direction:column;align-items:stretch}
-  header.wrap:has(.menuschalter[aria-expanded="true"]) .hauptnav,.hauptnav {display:flex;flex-wrap:wrap;justify-content:flex-start}
-  header.wrap:has(.menuschalter[aria-expanded="true"]) .kalenderlink {margin:0}
-  #vereinsmenue {width:100%}
-}
-
 .plan-vorschau:not([hidden]) {display:block;max-width:36rem;margin-top:1.2rem;cursor:zoom-in}
 .plan-vorschau img {display:block;width:100%;height:auto;border:1px solid var(--line)}
 .plan-vorschau span {display:inline-block;margin:.4rem 0}
@@ -182,3 +162,68 @@ header .brand {flex-shrink:0}
 .festwoche time {min-width:5.2rem;font-size:.9rem;color:var(--gold)}
 .festwoche li a {display:inline-flex;align-items:center;min-height:44px}
 .verein-link {display:inline-block;margin-top:1rem}
+
+/* Willkommen und Festwoche teilen am großen Bildschirm das Vereinsfoto. */
+.hero {grid-template-areas:"intro foto" "fest foto";align-items:stretch}
+.hero-copy {grid-area:intro;padding-bottom:1.5rem}
+.hero>figure {grid-area:foto;min-width:0}
+.hero>.festwoche {grid-area:fest;margin:0 9% 3rem max(13.33%,calc((100vw - 83rem)/2))}
+.hero-copy .verein-link {margin:0}
+.fest-sprung {display:none}
+.festwoche>p {margin:.65rem 0}
+.hauptnav>a:focus-visible,.hauptnav button:focus-visible {outline-offset:2px}
+
+@media (max-width:760px) {
+  :root {--rand:clamp(1.15rem,5.5vw,2.5rem)}
+  body {line-height:1.65}
+  .wrap {width:calc(100% - 2 * var(--rand))}
+  header.wrap {width:100%;padding:.8rem var(--rand);gap:.7rem;display:flex;flex-wrap:wrap;align-items:center}
+  header .brand {font-size:clamp(1rem,4.2vw,1.35rem);gap:.5rem}
+  header .brand small {font-size:.65rem;margin-top:.2rem}
+  header .vereinslogo {width:2.25rem;height:2.25rem}
+  .hauptnav {width:auto;margin-left:auto;gap:.4rem}
+  .hauptnav .kalenderlink,.menuschalter {font-size:.94rem;padding-inline:.65rem}
+  #vereinsmenue {padding:1.25rem var(--rand);gap:1.5rem;max-height:75vh;max-height:75dvh;overflow-y:auto;overscroll-behavior:contain}
+  #vereinsmenue a {padding:.55rem 0}
+  .hero {grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "foto" "fest"}
+  .hero-copy {padding:2.25rem var(--rand) 1.6rem}
+  .hero h1 {font-size:clamp(3.15rem,12vw,5rem);line-height:1.02;margin:.3em 0}
+  .hero-copy p {max-width:40ch;margin:0 0 1rem;font-size:1.05rem}
+  .hero-copy .verein-link {display:block;width:fit-content;padding-block:.6rem}
+  .fest-sprung {display:inline-flex;align-items:center;min-height:44px;color:var(--gold);font-weight:600}
+  .hero>figure {min-height:0;aspect-ratio:1.82}
+  .hero figcaption {padding:1.5rem var(--rand) .65rem;gap:.5rem}
+  .hero figcaption button {min-width:44px;min-height:44px}
+  .hero>.festwoche {margin:0;padding:2rem var(--rand) 2.3rem;background:#f1ecdb;color:var(--ink);border:0}
+  .festwoche .gold {color:#695229}
+  .festwoche h2,.calendar h2,.family h2,.fest h2 {font-size:clamp(2.35rem,9vw,3.5rem);line-height:1.08}
+  .festwoche ul {margin:1.1rem 0}
+  .festwoche li {display:grid;grid-template-columns:5.6rem minmax(0,1fr);gap:.65rem;border-top:1px solid #d2cebd}
+  .festwoche time {color:var(--ink)}
+  .festwoche .button {background:var(--pine);color:white}
+  .section,.calendar {padding-block:clamp(2.25rem,8vw,3.75rem)}
+  .calendar-in {gap:1.4rem}
+  .dates li {gap:.4rem;padding:1rem 0;line-height:1.45}
+  .dates time {font-weight:600}
+  .subhero {padding:1.55rem 0 2.25rem}
+  .subhero h1 {font-size:clamp(2.25rem,8.5vw,3.6rem);line-height:1.08;hyphens:auto}
+  .subhero p {max-width:42ch}
+  .directory {padding:1.4rem 0;gap:.9rem;grid-template-columns:minmax(0,1fr)}
+  .directory:first-child {padding-top:0;border:0}
+  .directory .phones a,.plan-link,.slide-nav a,.footlinks a {display:inline-flex;align-items:center;min-height:44px}
+  .portraits {gap:.3rem}
+  .portraits li {padding:1.1rem 0}
+  .prose h2 {line-height:1.13}
+  .trachtbilder {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+  .trachtbilder img {display:block;width:100%;height:auto}
+  footer {align-items:stretch;padding-block:2.25rem}
+  .footlinks {gap:.1rem 1.25rem}
+}
+@media (max-width:460px) {
+  #vereinsmenue {grid-template-columns:minmax(0,1fr)}
+  .cast div {grid-template-columns:minmax(0,1fr);gap:0;padding:.8rem 0}
+  .family h2 br {display:none}
+  header.wrap {display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem}
+  .hauptnav {margin:0;width:100%;justify-content:flex-start}
+  .hauptnav .kalenderlink,.hauptnav .menuschalter {flex:1;justify-content:center}
+}
