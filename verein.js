@@ -1,7 +1,7 @@
 const fotos = [
-  {datei: "festzug.webp", titel: "Beim Trachten- und Schützenzug · 2018", alt: "Unsere Trachtler beim Trachten- und Schützenzug 2018"},
-  {datei: "pfingstritt.webp", titel: "Beim Pfingstritt in Dettenhausen · 2017", alt: "Beim Dettenhausener Pfingstritt 2017"},
-  {datei: "jugend.webp", titel: "Beim Gaujugendtag · 2018", alt: "Beim Gaujugendtag 2018"}
+  {datei: "festzug.jpg", titel: "Beim Trachten- und Schützenzug · 2018", alt: "Unsere Trachtler beim Trachten- und Schützenzug 2018"},
+  {datei: "pfingstritt.jpg", titel: "Beim Pfingstritt in Dettenhausen · 2017", alt: "Beim Dettenhausener Pfingstritt 2017"},
+  {datei: "jugend.jpg", titel: "Beim Gaujugendtag · 2018", alt: "Beim Gaujugendtag 2018"}
 ];
 const bild = document.querySelector("#albumfoto");
 const titel = document.querySelector("#bildtitel");
@@ -9,7 +9,7 @@ let position = 0;
 function wechsleFoto(schritt) {
   position = (position + schritt + fotos.length) % fotos.length;
   const foto = fotos[position];
-  bild.src = "bilder/vorschau/" + foto.datei;
+  bild.src = "bilder/" + foto.datei;
   bild.alt = foto.alt;
   titel.textContent = foto.titel;
 }
