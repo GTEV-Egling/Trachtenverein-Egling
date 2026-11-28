@@ -44,6 +44,7 @@
   ]
 }</script>
   <link rel="stylesheet" href="stil.css">
+  <script defer src="termine.js"></script>
   <script defer src="verein.js"></script>
 <script defer src="navigation.js"></script></head>
 <body id="anfang">
@@ -60,14 +61,14 @@
       <a class="fest-sprung" href="#festwoche">Zur Eglinger Festwoche 2027</a>
       <a class="verein-link" href="vorstandschaft.html">Unsern Verein kenna lerna</a>
     </div>
-    <figure><img id="albumfoto" fetchpriority="high" src="bilder/festzug.jpg" alt="Unsere Trachtler beim Trachten- und Schützenzug 2018" width="1600" height="1200">
+    <figure><img id="albumfoto" fetchpriority="high" src="bilder/festzug.jpg" srcset="bilder/vorschau/festzug.webp 900w, bilder/festzug.jpg 1600w" sizes="(max-width: 760px) 100vw, 55vw" alt="Unsere Trachtler beim Trachten- und Schützenzug 2018" width="1600" height="1200">
       <figcaption><span id="bildtitel" aria-live="polite">Beim Trachten- und Schützenzug · 2018</span><span class="controls" hidden><button id="zurueck" aria-label="Oans zruck">‹</button><button id="weiter" aria-label="S’nächste Buidl">›</button></span></figcaption>
     </figure>
       <section id="festwoche" class="festwoche" aria-labelledby="festtitel">
         <div class="eyebrow gold">9. bis 18. Juli 2027</div>
-        <h2 id="festtitel">Egling27</h2>
+        <h2 id="festtitel">Eglinger Festwoche 2027</h2>
         <p>Mir lodn eich recht herzlich zu unserer Festwoch Egling27 ei. Am zwoatn Festwochenend draht si ois um de Trachtler:</p>
-        <ul>
+        <ul class="dates">
           <li><time datetime="2027-07-16">Fr., 16. Juli </time><a href="https://egling27.de/gauheimatabend/">Gauheimatabend</a></li>
           <li><time datetime="2027-07-17">Sa., 17. Juli </time><a href="https://egling27.de/plattlrausch/">Plattlrausch</a></li>
           <li><time datetime="2027-07-18">So., 18. Juli </time><a href="https://egling27.de/gaufest/">96. Loisachgaufest</a></li>
@@ -79,9 +80,9 @@
     <div class="wrap calendar-in">
       <div><div class="eyebrow">Unser Vereinskalender</div><h2 id="kalender">Wos steht o bei uns?</h2></div>
       <div>
-      <p id="leer">Im Kalender steht grad koa neuer Termin drin.</p>
-      <ul id="vorschau" class="dates" hidden>
-        <li><time datetime="2026-12-13">Sonntag, 13. Dezember 2026</time><span>Eglinger Dorfweihnacht vom Trachtenverein</span></li>
+      <p id="leer" hidden>Im Kalender steht grad koa neuer Termin drin.</p>
+      <ul id="vorschau" class="dates">
+        <li><time datetime="2026-12-13">Sonntag, 13. Dezember 2026</time><span>Eglinger Dorfweihnacht vom Trachtenverein · Rathaus</span></li>
         <li><time datetime="2027-01-07">Donnerstag, 7. Januar 2027</time><span>Terminbesprechung der Dorfvereine · für die Vereinsvertretungen</span></li>
         <li data-bis="2027-07-11"><time datetime="2027-07-09">9. bis 11. Juli 2027</time><span>Egling 27 · Erstes Festwochenend mit Trachtlern, Feuerwehr und Burschen</span></li>
         <li data-bis="2027-07-18"><time datetime="2027-07-16">16. bis 18. Juli 2027</time><span>Egling 27 · Zweites Festwochenend mit Trachtlern, Feuerwehr und Burschen</span></li>
@@ -96,7 +97,7 @@
     <img loading="lazy" src="bilder/vorschau/jugend.webp" alt="Beim Gaujugendtag 2018">
     <div><div class="eyebrow">Für Madln und Buam</div><h2>Auf zur <br>ersten Prob!</h2>
     <p>Euer Kind mag plattln oder tanzen lernen? Ab da ersten Klass kann’s bei uns mitmacha. Oamoi im Monat gibt’s a Kindergartenprob für fünfjährige Madln und Buam, die im nächsten Jahr in d’Schui kemman. Ruafst einfach bei da Regina o, dann erfahrst, wann und wo ma uns zur nächsten Prob treffn.</p>
-    <a class="contact" href="tel:+4917684141239">Regina Maier oruafn</a><span class="phone">Jugendleitung · 0176 84141239</span><a class="plan-link" href="proben.html">Zum Probenplan für Kinder, Jugend und Aktive</a></div>
+    <a class="button" href="tel:+4917684141239">Regina Maier oruafn</a><span class="phone">Jugendleitung · 0176 84141239</span><a class="plan-link" href="proben.html">Zum Probenplan für Kinder, Jugend und Aktive</a></div>
   </section>
   <section id="theater" class="fest"><div class="wrap section"><div class="eyebrow">Bei uns in Egling</div><h2>Theater &amp; Fest</h2>
     <div class="features pair">

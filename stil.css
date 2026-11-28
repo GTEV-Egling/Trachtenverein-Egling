@@ -25,7 +25,8 @@ h1 em,.gold {color:var(--gold)}
 .eyebrow {display:flex;align-items:center;gap:.7rem}
 .eyebrow::before {content:"";width:1.8rem;height:1px;background:currentColor}
 .hero-copy p {max-width:24rem;font-size:1.1rem;margin:0 0 1.7rem;color:#e8ece3}
-.button {display:inline-block;background:var(--paper);color:var(--pine);font-weight:600;padding:.8rem 1.3rem;border-radius:3px}
+.button {display:inline-flex;align-items:center;min-height:44px;background:var(--pine);color:var(--paper);font-weight:600;padding:.7rem 1.2rem;border-radius:3px}
+.festwoche .button {background:var(--paper);color:var(--pine)}
 figure {margin:0;position:relative;min-height:19rem}
 figure img {position:absolute;width:100%;height:100%;object-fit:cover;object-position:center 57%}
 figcaption {position:absolute;bottom:0;width:100%;padding:2.5rem 1.5rem 1rem;background:linear-gradient(transparent,#10231be8);display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:.9rem}
@@ -70,21 +71,19 @@ footer strong {font:600 1.3rem var(--serif)}
 .hero h1 {margin-bottom:.35em}
 summary {padding:.8rem 0;cursor:pointer;color:var(--gold);font-weight:600}
 .dates {list-style:none;margin:0;padding:0}
-.dates li {display:grid;gap:.2rem;padding:.7rem 0;border-top:1px solid #ffffff36}
+.dates li {display:grid;grid-template-columns:minmax(6rem,30%) minmax(0,1fr);align-items:baseline;gap:1rem;padding:.75rem 0;border-top:1px solid var(--date-line,var(--line))}
+.dates time {font-weight:600;color:var(--date-ink,var(--pine))}
+.festwoche {--date-line:#ffffff50;--date-ink:var(--gold)}
 .dates time,.phone {font-size:.88rem}
-.dates time {color:var(--gold)}
 #vorschau {margin-bottom:1rem}
 .family {display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
 .family img {width:100%;aspect-ratio:1.5;object-fit:cover}
 .family h2,.fest h2 {margin:.25em 0}
 .family p {max-width:34rem}
-.contact {display:inline-block;background:var(--pine);color:white;padding:.7rem 1.2rem;text-decoration:none;border-radius:3px}
 .phone {display:block;margin-top:.5rem}
 .fest {background:#eef0e6}
 .pair {grid-template-columns:1fr 1fr;margin-top:2rem}
 @media(max-width:760px){.family,.pair {grid-template-columns:1fr}.family {gap:1.5rem}.family img {order:2}.hero-copy {padding-right:6%}}
-.calendar .dates time {color:var(--pine)}
-.calendar .dates li {border-color:var(--line)}
 nav {flex-wrap:wrap;row-gap:.65rem}
 nav [aria-current="page"] {text-decoration:underline;text-underline-offset:.35em}
 .plan-link {display:inline-block;margin-top:1rem}
@@ -93,6 +92,7 @@ nav [aria-current="page"] {text-decoration:underline;text-underline-offset:.35em
 .back {color:var(--gold);font-size:.95rem}
 .subhero p {max-width:42rem;margin:0}
 .directory {display:grid;grid-template-columns:minmax(13rem,.8fr) 1.5fr;gap:5%;padding-block:1.8rem;border-top:1px solid var(--line)}
+.directory:first-child {padding-top:0;border:0}
 .directory h2 {font-size:clamp(1.8rem,3vw,3rem)}
 .directory dl,.directory p {margin:0 0 .8rem}
 .directory dl>div {display:grid;grid-template-columns:1fr 1.35fr;gap:.75rem;margin:.25rem 0 .65rem}
@@ -100,20 +100,21 @@ nav [aria-current="page"] {text-decoration:underline;text-underline-offset:.35em
 .directory dd {margin:0;font-weight:600}
 .phones {list-style:none;margin:0;padding:0}
 .phones li {padding:.3rem 0}
-.contact[hidden] {display:none}
 @media(max-width:760px){.directory {grid-template-columns:1fr;gap:1rem}nav {justify-content:flex-start;column-gap:1rem}}
 .vereinslogo {object-fit:contain;flex-shrink:0}
-.prose {max-width:57rem;overflow-wrap:break-word}
+.prose {overflow-wrap:break-word}
+.prose:not(.galerie)>* {max-width:70ch}
+
 .prose section+section,.prose h2:not(:first-child) {margin-top:2.4rem}
 .prose h2 {font-size:clamp(1.8rem,3.5vw,3rem);margin-bottom:1rem}
-.prose p,.prose ul {max-width:72ch}
+.prose p,.prose ul {max-width:70ch}
 .portraits {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;list-style:none;padding:0;margin:0 0 2rem}
 .portraits li {display:flex;align-items:center;gap:1rem;border-top:1px solid var(--line);padding:1rem 0}
 .portraits img {width:5rem;height:6rem;object-fit:contain;background:#eaeadd}
 .portraits strong,.portraits small {display:block}
 .trachtbilder {display:flex;flex-wrap:wrap;gap:1rem}
 .trachtbilder img {width:auto;max-width:100%;height:12rem;object-fit:contain}
-.poster {float:right;width:min(35%,16rem);margin:0 0 1rem 1rem}
+.poster {display:block;width:min(100%,16rem);margin:0 0 1rem}
 .yearlist {padding:0;list-style:none}
 .yearlist li {display:grid;grid-template-columns:minmax(7rem,24%) 1fr;gap:.8rem;border-top:1px solid var(--line);padding:.65rem 0}
 .slides {display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--pine)}
@@ -156,11 +157,8 @@ header .brand {flex-shrink:0}
 
 .festwoche {border-top:1px solid #ffffff50;padding-top:1.1rem}
 .festwoche h2 {font-size:clamp(2rem,3.2vw,3.6rem);margin:.3em 0}
-.hero-copy .festwoche p {font-size:1rem;margin-bottom:.5rem}
 .festwoche ul {list-style:none;padding:0;margin:0 0 1rem}
-.festwoche li {display:flex;gap:.85rem;align-items:baseline;flex-wrap:wrap}
-.festwoche time {min-width:5.2rem;font-size:.9rem;color:var(--gold)}
-.festwoche li a {display:inline-flex;align-items:center;min-height:44px}
+.festwoche .dates a {display:flex;align-items:center;min-height:44px}
 .verein-link {display:inline-block;margin-top:1rem}
 
 /* Willkommen und Festwoche teilen am großen Bildschirm das Vereinsfoto. */
@@ -198,18 +196,16 @@ header .brand {flex-shrink:0}
   .festwoche .gold {color:#695229}
   .festwoche h2,.calendar h2,.family h2,.fest h2 {font-size:clamp(2.35rem,9vw,3.5rem);line-height:1.08}
   .festwoche ul {margin:1.1rem 0}
-  .festwoche li {display:grid;grid-template-columns:5.6rem minmax(0,1fr);gap:.65rem;border-top:1px solid #d2cebd}
-  .festwoche time {color:var(--ink)}
   .festwoche .button {background:var(--pine);color:white}
   .section,.calendar {padding-block:clamp(2.25rem,8vw,3.75rem)}
   .calendar-in {gap:1.4rem}
-  .dates li {gap:.4rem;padding:1rem 0;line-height:1.45}
-  .dates time {font-weight:600}
+  .dates li {gap:.75rem;line-height:1.45}
+  .festwoche {--date-line:#d2cebd;--date-ink:var(--pine)}
   .subhero {padding:1.55rem 0 2.25rem}
   .subhero h1 {font-size:clamp(2.25rem,8.5vw,3.6rem);line-height:1.08;hyphens:auto}
   .subhero p {max-width:42ch}
   .directory {padding:1.4rem 0;gap:.9rem;grid-template-columns:minmax(0,1fr)}
-  .directory:first-child {padding-top:0;border:0}
+
   .directory .phones a,.plan-link,.slide-nav a,.footlinks a {display:inline-flex;align-items:center;min-height:44px}
   .portraits {gap:.3rem}
   .portraits li {padding:1.1rem 0}
@@ -232,6 +228,9 @@ header .brand {flex-shrink:0}
 .fotoalbum {padding-top:1.75rem;border-top:1px solid var(--line);scroll-margin-top:1rem}
 .fotoalbum h2 {margin-bottom:.3rem}
 .fotoalbum>p {margin:0 0 1rem}
+.albumindex {display:block;width:100%;margin-bottom:2.5rem}
+.albumindex ul {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:0 2rem;max-width:none;margin:0;padding:0;list-style:none}
+.albumindex a {display:flex;align-items:center;min-height:44px;padding-block:.55rem;border-bottom:1px solid var(--line);text-decoration:underline}
 .albumraster {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,12rem),1fr));gap:.75rem;margin-top:.9rem}
 .albumraster a {display:grid;place-items:center;background:#e9ecdf;aspect-ratio:4/3;cursor:zoom-in}
 .albumraster img {display:block;width:100%;height:100%;min-height:0;object-fit:contain}
